@@ -64,15 +64,22 @@ public class Main {
         System.out.println("Enter aadharId:");
         Scanner sc = new Scanner(System.in);
         long aId = sc.nextLong();
-        for(long aadharid : aadharHashMap.keySet()){
-            if(aId == aadharid) {
-                System.out.println(aadharid + "  =  " + aadharHashMap.get(aadharid));
-                break;
-            }else {
-                System.out.println("Aadhar not registered");
-                break;
-            }
+
+        if (String.valueOf(aId).length() != 12) {
+            System.out.println("Invalid Aadhaar Number! It must be 12 digits.");
+            sc.close();
+            return;
         }
+
+        if (aadharHashMap.containsKey(aId)) {
+
+            System.out.println("Aadhaar Details Found:");
+            System.out.println(aadharHashMap.get(aId));
+
+        } else {
+            System.out.println("Aadhaar not registered.");
+        }
+
 
 
 
